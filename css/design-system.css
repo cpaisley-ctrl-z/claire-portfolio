@@ -1,0 +1,104 @@
+/* ==========================================================
+   Design system: colours, type scale, spacing, grid
+   Everything on the new homepage pulls from these tokens.
+   ========================================================== */
+:root {
+  /* ---------- Colour ---------- */
+  --sapphire: #0056B8;
+  --alice-blue: #D8EAFE;
+  --sand: #F7F5ED;
+  --page: #FAFCFE;         /* page background */
+  --ink: #1D1B0C;          /* text colour from the Figma file */
+  --tan: #CFA272;          /* name placeholder, until the GIF is in */
+  --line: #1D1B0C;
+
+  /* ---------- Type ---------- */
+  --font: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --h1: 700 64px/1.1 var(--font);
+  --h2: 700 40px/1.2 var(--font);
+  --h3: 700 24px/1.25 var(--font);
+  --subtitle: 500 24px/1 var(--font);
+  --body-lg: 500 20px/1.4 var(--font);   /* used in the mockup for intro + card text */
+  --body: 500 16px/1.4 var(--font);
+  --small: 500 14px/1.4 var(--font);
+  --button: 700 16px/1 var(--font);
+  --tight: -0.02em;
+  --wide: 0.03em;
+
+  /* ---------- Spacing (8px steps) ---------- */
+  --s1: 8px;   --s2: 16px;  --s3: 24px;  --s4: 32px;
+  --s5: 40px;  --s6: 48px;  --s7: 56px;  --s8: 64px;
+  --s10: 80px; --s12: 96px; --s15: 120px; --s16: 128px;
+
+  /* ---------- Grid: 12 columns, 80 margin, 16 gutter ---------- */
+  --margin: 80px;
+  --gutter: 16px;
+  --max: 1440px;
+
+  /* footer.css (shared with other pages) reads these */
+  --bg: var(--page);
+  --fg: var(--ink);
+}
+@media (max-width: 1024px) { :root { --margin: 40px; } }
+@media (max-width: 640px)  { :root { --margin: 16px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+.h1 { margin: 0; font: var(--h1); letter-spacing: var(--tight); }
+.h2 { margin: 0; font: var(--h2); letter-spacing: var(--tight); }
+.h3 { margin: 0; font: var(--h3); letter-spacing: var(--tight); }
+
+/* ---------- Buttons and tags ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--s5);
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: 999px;
+  background: var(--sapphire);
+  color: #fff;
+  font: var(--button);
+  letter-spacing: var(--wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.btn:hover { background: var(--alice-blue); color: var(--sapphire); }
+.btn:focus-visible, .tag:focus-visible { outline: 2px solid var(--sapphire); outline-offset: 2px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--s5);
+  padding: 0 var(--s2);
+  border: 1.5px solid var(--sapphire);
+  border-radius: 999px;
+  color: var(--ink);
+  font: var(--button);
+  letter-spacing: var(--wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
