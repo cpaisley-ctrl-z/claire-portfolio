@@ -1,0 +1,295 @@
+/* ==========================================================
+   Homepage (Figma redesign)
+   Tokens live in design-system.css.
+   ========================================================== */
+
+/* Respira stands in for the name GIF and CP logo until those are added. */
+@font-face {
+  font-family: "Respira";
+  src: url("../media/fonts/Respira-Black.otf") format("opentype");
+  font-weight: 900;
+  font-display: block;
+}
+
+/* ---------- Nav: hidden at the top, slides in once the name scrolls away ---------- */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s2) var(--margin);
+  background: var(--page);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), opacity .3s ease;
+}
+.site-nav.is-visible { transform: none; opacity: 1; pointer-events: auto; }
+.nav-logo { display: block; color: inherit; text-decoration: none; }
+/* 48px tall = half the image's pixel height, so it stays sharp on Retina screens. */
+.nav-logo img { height: var(--s6); width: auto; }
+@media (max-width: 760px) { .nav-logo img { height: var(--s5); } }
+.nav-logo .wordmark { font-size: 72px; }
+
+/* Placeholder lettering for the name GIF / CP logo. */
+.wordmark {
+  display: block;
+  font-family: "Respira", Georgia, serif;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--tan);
+  -webkit-text-stroke: 2px #4a4a52;
+  paint-order: stroke fill;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-top: var(--s10);
+  align-items: center;
+}
+@media (max-width: 760px) { .hero { row-gap: var(--s5); } }
+.hero-text { grid-column: 1 / 9; }
+.hero-name { margin: 0 0 var(--s3); }
+.hero-name img { width: 100%; max-width: 848px; height: auto; }
+.hero-name .wordmark { font-size: clamp(48px, 7.6vw, 110px); white-space: nowrap; }
+.hero-role { margin: 0 0 var(--s3); font: var(--h2); letter-spacing: var(--tight); }
+.hero-intro { margin: 0; max-width: 848px; font: var(--body-lg); }
+
+/* ---------- Rotating cards ---------- */
+.deck {
+  grid-column: 9 / 13;
+  position: relative;
+  aspect-ratio: 416 / 360;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.deck-card {
+  --x: 0%;
+  --s: 1;
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 18%;
+  width: 64%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(var(--x)) scale(var(--s));
+  transition:
+    transform .7s cubic-bezier(.65, 0, .35, 1),
+    opacity .7s ease,
+    filter .7s ease;
+}
+/* Each image keeps its own proportions, scaled to fit inside the card space. */
+.deck-card img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+}
+.deck-card[data-pos="0"]  { --x: 0%;   --s: 1;   z-index: 3; }
+.deck-card[data-pos="0"] img { box-shadow: 0 8px 24px rgba(29, 27, 12, .18); }
+.deck-card[data-pos="-1"] { --x: -46%; --s: .66; z-index: 2; filter: brightness(.82); cursor: pointer; }
+.deck-card[data-pos="1"]  { --x: 46%;  --s: .66; z-index: 2; filter: brightness(.82); cursor: pointer; }
+.deck-card[data-pos="-2"] { --x: -64%; --s: .4;  z-index: 1; opacity: 0; }
+.deck-card[data-pos="2"]  { --x: 64%;  --s: .4;  z-index: 1; opacity: 0; }
+.deck-card.no-anim { transition: none; }
+
+/* ---------- Section headings ---------- */
+.section { padding-top: var(--s15); }
+.section-heading { grid-column: 1 / -1; margin-bottom: var(--s8); }
+
+/* ---------- Featured works ---------- */
+.works .project:nth-of-type(n+3) { margin-top: var(--s15); }
+.project:nth-of-type(odd)  { grid-column: 1 / 7;  padding-right: var(--s6); }
+.project:nth-of-type(even) { grid-column: 7 / 13; padding-left: var(--s6); }
+.project-media {
+  display: block;
+  aspect-ratio: 584 / 404;
+  overflow: hidden;
+  margin-bottom: var(--s4);
+  background: #303030;
+}
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* always fills the frame edge to edge */
+  transition: transform .5s ease;
+}
+a.project-media:hover img, a.project-media:focus-visible img { transform: scale(1.04); }
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+.project-head a { color: inherit; text-decoration: none; }
+.project-head a:hover { color: var(--sapphire); }
+.tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s1); margin: 0; padding: 0; list-style: none; }
+.project p { margin: 0; max-width: 544px; font: var(--body-lg); }
+
+/* ---------- Experience ---------- */
+.experience-list { grid-column: 2 / 12; margin: 0; padding: 0; list-style: none; }
+.job { border-top: 1px solid var(--line); }
+.job-toggle {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  width: 100%;
+  padding: var(--s4) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: var(--subtitle);
+  text-align: left;
+  cursor: pointer;
+}
+.job-toggle:focus-visible { outline: 2px solid var(--sapphire); outline-offset: 4px; }
+.job-role    { grid-column: 1 / 6; }
+.job-year    { grid-column: 6 / 7; }
+.job-company { grid-column: 7 / 10; }
+.job-icon {
+  grid-column: 10 / 11;
+  justify-self: end;
+  position: relative;
+  width: 36px;
+  height: 24px;
+  margin-right: var(--s3);
+}
+.job-icon::before, .job-icon::after {
+  content: "";
+  position: absolute;
+  left: 0; top: calc(50% - 1.5px);
+  width: 36px;
+  height: 3px;
+  background: currentColor;
+  transition: transform .35s ease;
+}
+.job-icon::after { transform: rotate(90deg); }
+.job-toggle[aria-expanded="true"] .job-icon::after { transform: rotate(0deg); }
+.job-toggle:hover .job-icon { color: var(--sapphire); }
+
+.job-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .4s ease;
+}
+.job-panel > div { overflow: hidden; }
+.job.is-open .job-panel { grid-template-rows: 1fr; }
+.job-panel-inner {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-bottom: var(--s4);
+}
+.job-panel-inner > * { grid-column: 2 / 11; margin: 0; padding-right: var(--s3); font: var(--body); }
+.job-panel-inner ul { padding-left: var(--s3); list-style: disc; }
+.job-panel-inner li + li { margin-top: var(--s1); }
+
+/* ---------- About ---------- */
+.about { align-items: stretch; }
+.about-text { grid-column: 2 / 8; font: var(--body-lg); }
+.about-text p { margin: 0 0 var(--s3); }
+.about-text p:last-child { margin-bottom: 0; }
+.about-photo { grid-column: 8 / 13; position: relative; }
+/* The portrait takes the height of the text beside it, so the two line up top and bottom. */
+.about-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: var(--s15); }
+.footer-play { max-width: 1280px; padding: 0 var(--margin); }
+.sticker-label {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  color: var(--ink);
+  font: 700 3.6cqw/1 var(--font);
+  letter-spacing: var(--tight);
+  transform: none;
+}
+.sticker-reset {
+  background: var(--sapphire);
+  color: #fff;
+  font: 700 2cqw/1 var(--font);
+  letter-spacing: var(--wide);
+  text-transform: uppercase;
+  box-shadow: none;
+  padding: 0 3cqw;
+  transform: none;
+}
+.sticker-reset:hover { background: var(--alice-blue); color: var(--sapphire); transform: none; box-shadow: none; }
+
+.footer-connect {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s15);
+  /* Full-width Alice Blue bar; content still lines up with the 1440 grid. */
+  padding: var(--s6) max(var(--margin), calc((100% - var(--max)) / 2 + var(--margin)));
+  background: var(--alice-blue);
+}
+/* Footer buttons don't change on hover (Copy Email only shows "Copied!" after a click). */
+.footer-connect .btn:hover { background: var(--sapphire); color: #fff; }
+.footer-connect .h2 { margin-bottom: var(--s5); }
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.copy-email .email { text-transform: none; }
+.copy-email .lbl-hover, .copy-email .lbl-done { display: none; }
+.copy-email[data-state="hover"] .lbl-idle, .copy-email[data-state="done"] .lbl-idle { display: none; }
+.copy-email[data-state="hover"] .lbl-hover, .copy-email[data-state="done"] .lbl-done { display: inline; }
+.copyright { margin: 0; font: var(--body-lg); line-height: var(--s5); }
+
+/* ---------- Tablet / phone ---------- */
+@media (max-width: 1024px) {
+  .hero-text { grid-column: 1 / 8; }
+  .deck { grid-column: 8 / 13; }
+  .project:nth-of-type(odd)  { padding-right: var(--s2); }
+  .project:nth-of-type(even) { padding-left: var(--s2); }
+  .project-head { flex-direction: column; align-items: flex-start; }
+  .tags { justify-content: flex-start; }
+  .experience-list { grid-column: 1 / -1; }
+  .about-text { grid-column: 1 / 8; }
+}
+@media (max-width: 760px) {
+  :root { --h1: 700 40px/1.1 var(--font); --h2: 700 32px/1.2 var(--font); }
+  .site-nav { gap: var(--s2); }
+  .nav-logo .wordmark { font-size: 48px; }
+  .hero { padding-top: var(--s5); }
+  .hero-text, .deck { grid-column: 1 / -1; }
+  .deck { width: 100%; max-width: 416px; justify-self: center; }
+  .section { padding-top: var(--s12); }
+  .section-heading { margin-bottom: var(--s5); }
+  .works .project + .project { margin-top: var(--s8); }
+  .project:nth-of-type(odd), .project:nth-of-type(even) { grid-column: 1 / -1; padding: 0; }
+  .job-toggle { grid-template-columns: 1fr auto; row-gap: var(--s1); font: var(--body-lg); }
+  .job-role { grid-column: 1; }
+  .job-year, .job-company { grid-column: 1; font: var(--body); }
+  .job-year { display: none; }
+  .job-company::after { content: " · " attr(data-year); }
+  .job-icon { grid-column: 2; grid-row: 1 / span 2; margin-right: 0; }
+  .job-panel-inner > * { grid-column: 1 / -1; padding-right: 0; }
+  .about-text, .about-photo { grid-column: 1 / -1; }
+  .about-photo { max-width: 400px; margin-top: var(--s5); }
+  .about-photo img { position: static; height: auto; }
+  .footer-connect { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-nav, .deck-card, .job-panel, .job-icon::before, .job-icon::after, .project-media img { transition: none; }
+}
